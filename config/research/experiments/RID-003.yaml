@@ -1,0 +1,24 @@
+research_id: RID-003
+objective: Measure ADR impact on reversal probability
+hypothesis: ADR Impact
+symbol: GBPJPY
+period_start: "2018-01-01"
+period_end: "2025-12-31"
+engine_version: research-engine-v1
+status: running
+experiment_config: experiments/H001-baseline.yaml
+question_id: RQ-004
+sample_count: 31200
+data_sources:
+  - broker_id: icmarkets
+    data_version: ds-gbpjpy-h1-v1
+    symbol: GBPJPY
+  - broker_id: fxpro
+    data_version: ds-gbpjpy-h1-v1
+    symbol: GBPJPY
+quality_gate:
+  min_events: 1000
+  require_year_breakdown: true
+  require_multi_broker: true
+  min_brokers: 2
+notes: ADR regime analysis — multi-broker comparison required

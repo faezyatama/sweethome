@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lpr-framework.local/schemas/events/market-event.schema.json",
+  "title": "LPR Market Event",
+  "description": "Append-only market observation event (Market Observatory M2)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "event_type",
+    "timestamp",
+    "symbol",
+    "session_date",
+    "session",
+    "observatory_run_id",
+    "data_version"
+  ],
+  "properties": {
+    "event_id": { "type": "string", "format": "uuid" },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "pivot_computed",
+        "zones_built",
+        "zone_touch",
+        "spread_snapshot",
+        "bounce_milestone",
+        "breakout_milestone",
+        "observation_closed"
+      ]
+    },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "symbol": { "type": "string", "minLength": 3 },
+    "session_date": { "type": "string", "format": "date" },
+    "session": {
+      "type": "string",
+      "enum": ["Asia", "London", "New_York", "Overlap", "Off_Hours"]
+    },
+    "zone_id": { "type": "string", "enum": ["S1", "S2", "R1", "R2", "PIVOT"] },
+    "pivot": { "type": "number" },
+    "adr_pips": { "type": "number", "minimum": 0 },
+    "spread_pips": { "type": "number", "minimum": 0 },
+    "price": { "type": "number" },
+    "pip_delta": { "type": "number" },
+    "volume": { "type": "number", "minimum": 0 },
+    "parent_event_id": { "type": "string", "format": "uuid" },
+    "observatory_run_id": { "type": "string", "minLength": 1 },
+    "data_version": { "type": "string", "minLength": 1 }
+  }
+}

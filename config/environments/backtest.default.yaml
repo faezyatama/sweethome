@@ -1,0 +1,5 @@
+mode: backtest
+logging:
+  level: INFO
+  format: json
+  include_experiment_id: true

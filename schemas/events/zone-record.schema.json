@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lpr-framework.local/schemas/events/zone-record.schema.json",
+  "title": "LPR Zone Observation Record (CSV export row)",
+  "type": "object",
+  "required": ["Date", "Symbol", "Zone", "Pivot", "ADR_Pips", "Outcome"],
+  "properties": {
+    "Date": { "type": "string", "format": "date" },
+    "Symbol": { "type": "string" },
+    "Zone": { "type": "string", "enum": ["S1", "S2", "R1", "R2", "PIVOT"] },
+    "Pivot": { "type": "string" },
+    "ADR_Pips": { "type": "string" },
+    "Touch_Number": { "type": "string" },
+    "First_Touch": { "type": "string" },
+    "Second_Touch": { "type": "string" },
+    "Spread_Pips": { "type": "string" },
+    "Session": { "type": "string" },
+    "Max_Rejection_Pips": { "type": "string" },
+    "Max_Breakout_Pips": { "type": "string" },
+    "MFE_Pips": { "type": "string" },
+    "MAE_Pips": { "type": "string" },
+    "Time_To_Rejection_Sec": { "type": "string" },
+    "Time_To_Breakout_Sec": { "type": "string" },
+    "Zone_Lifetime_Sec": { "type": "string" },
+    "Outcome": { "type": "string", "enum": ["open", "rejected", "broken"] }
+  }
+}

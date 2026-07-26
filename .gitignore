@@ -1,0 +1,36 @@
+# Data
+datasets/**/*.parquet
+datasets/**/*.csv
+datasets/**/*.zip
+!datasets/**/.gitkeep
+
+# Results
+results/**/*
+!results/**/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# MQL5 compiled
+execution/mql5/**/*.ex5
+
+# Secrets
+.env
+*.pem
+credentials.*

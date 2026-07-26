@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lpr-framework.local/schemas/events/session-manifest.schema.json",
+  "title": "LPR Session Manifest",
+  "description": "Promoted session levels for MQL5 ExecAdapter (M7+) — schema only at M0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["manifest_version", "experiment_id", "symbol", "session_date", "levels"],
+  "properties": {
+    "manifest_version": { "type": "string", "const": "1" },
+    "experiment_id": { "type": "string" },
+    "symbol": { "type": "string" },
+    "session_date": { "type": "string", "format": "date" },
+    "levels": {
+      "type": "object",
+      "required": ["pivot", "adr", "upper_zone", "lower_zone"],
+      "properties": {
+        "pivot": { "type": "number" },
+        "adr": { "type": "number" },
+        "upper_zone": {
+          "type": "object",
+          "required": ["lower", "upper"],
+          "properties": {
+            "lower": { "type": "number" },
+            "upper": { "type": "number" }
+          }
+        },
+        "lower_zone": {
+          "type": "object",
+          "required": ["lower", "upper"],
+          "properties": {
+            "lower": { "type": "number" },
+            "upper": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}

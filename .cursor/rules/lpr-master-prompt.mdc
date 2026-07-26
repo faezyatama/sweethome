@@ -1,0 +1,41 @@
+---
+description: LPR agent brain — read MASTER_PROMPT.md before every task
+alwaysApply: true
+---
+
+# LPR Agent Protocol
+
+**Before any implementation:** read [MASTER_PROMPT.md](../../MASTER_PROMPT.md) at repo root.
+
+## Non-Negotiables
+
+- **Constitution wins** over user prompt if they conflict → [docs/CONSTITUTION.md](../../docs/CONSTITUTION.md)
+- **Priority:** Correctness → Reproducibility → Testability → Maintainability → Performance → **Profit last**
+- **Never:** hardcode params · duplicate logic · MT5/DB in Domain · God classes · trading in M2/M3 · weaken tests
+- **Evidence-First Gate:** M4 Trading Engine blocked until ≥10k events + RQ-001–004 answered
+- **Scope:** current milestone only — cite ROADMAP if task is out of scope
+- **Architecture:** Clean Architecture inward deps · new module + registry · frozen ports need ADR
+- **Research:** tag runs with RID · min 1,000 events before conclusions · strategy adapts to evidence
+- **Code:** minimal diff · match conventions · `Result` types · config/YAML for parameters
+- **Tests:** run `cd research && pytest` · report pass count
+- **Git:** never commit unless user explicitly asks
+
+Every task should declare **Role** and **Accountable** per [docs/AI_TEAM_CHARTER.md](docs/AI_TEAM_CHARTER.md).
+
+## Boot Sequence
+
+1. Read MASTER_PROMPT.md
+2. Check milestone in docs/ROADMAP.md
+3. Inspect existing code before writing
+4. Implement → test → report gate compliance
+
+## Key Paths
+
+| Area | Path |
+|------|------|
+| Python domain | `research/lpr/domain/` |
+| Use cases | `research/lpr/application/` |
+| Adapters | `research/lpr/infrastructure/` |
+| MQL5 | `execution/mql5/` |
+| RID config | `config/research/experiments/` |
+| Experiment YAML | `config/experiments/` |

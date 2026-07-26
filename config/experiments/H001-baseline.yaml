@@ -1,0 +1,42 @@
+experiment_id: EXP-H001-BASELINE-001
+hypothesis_id: H001
+strategy_id: daily-pivot-reversal-v1
+symbol: EURUSD
+
+adr:
+  lookback_days: 20
+  smoothing: ema
+
+liquidity:
+  zone_offset_adr_fraction: "0.5"
+  zone_width_adr_fraction: "0.15"
+  min_zone_adr_fraction: "0.15"
+  max_zone_adr_fraction: "1.0"
+
+execution:
+  order_ttl_bars: 24
+
+exit:
+  stop_loss_adr_fraction: "0.5"
+  take_profit_adr_fraction: "1.0"
+
+risk:
+  max_risk_per_trade_fraction: "0.01"
+  max_daily_drawdown_fraction: "0.05"
+  max_open_orders: 2
+  max_spread_pips: "2.0"
+
+backtest:
+  fill_model: penetration
+  spread_pips: "1.0"
+
+validation:
+  min_trades: 100
+  min_walk_forward_efficiency: "0.5"
+  max_parameter_sensitivity: "0.3"
+
+research:
+  mode: research
+  data_version: ds-eurusd-d1-v1
+  random_seed: 42
+  holdout_fraction: "0.2"

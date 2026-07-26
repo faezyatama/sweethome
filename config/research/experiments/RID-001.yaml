@@ -1,0 +1,24 @@
+research_id: RID-001
+objective: Measure S1 reversal probability
+hypothesis: S1 Bounce
+symbol: GBPJPY
+period_start: '2018-01-01'
+period_end: '2025-12-31'
+engine_version: research-engine-v1
+status: inconclusive
+experiment_config: experiments/H001-baseline.yaml
+data_sources:
+- broker_id: icmarkets
+  data_version: ds-gbpjpy-h1-v1
+  symbol: GBPJPY
+  notes: ''
+quality_gate:
+  min_events: 1000
+  require_year_breakdown: true
+  require_multi_broker: false
+  min_brokers: 2
+focus_zone: S1
+question_id: RQ-001
+sample_count: 100
+primary_result: 0.0%
+notes: "Primary S1 bounce study on GBPJPY 2018\u20132025"

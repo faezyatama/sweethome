@@ -1,0 +1,4 @@
+symbol: EURUSD
+digits: 5
+pip_size: "0.0001"
+session_timezone: Europe/London

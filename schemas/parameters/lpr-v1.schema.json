@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lpr-framework.local/schemas/parameters/lpr-v1.schema.json",
+  "title": "LPR V1 Parameter Schema",
+  "description": "Optimizable and static parameters for H001 (M0 bootstrap — conceptual bounds)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "adr": {
+      "type": "object",
+      "properties": {
+        "lookback_days": { "type": "integer", "minimum": 5, "maximum": 60, "default": 20 },
+        "smoothing": { "type": "string", "enum": ["sma", "ema", "median"], "default": "ema" }
+      },
+      "required": ["lookback_days", "smoothing"]
+    },
+    "liquidity": {
+      "type": "object",
+      "properties": {
+        "zone_offset_adr_fraction": { "type": "number", "minimum": 0.1, "maximum": 1.0 },
+        "zone_width_adr_fraction": { "type": "number", "minimum": 0.05, "maximum": 0.5 },
+        "min_zone_adr_fraction": { "type": "number", "minimum": 0.05, "maximum": 1.0 },
+        "max_zone_adr_fraction": { "type": "number", "minimum": 0.1, "maximum": 2.0 }
+      },
+      "required": [
+        "zone_offset_adr_fraction",
+        "zone_width_adr_fraction",
+        "min_zone_adr_fraction",
+        "max_zone_adr_fraction"
+      ]
+    },
+    "execution": {
+      "type": "object",
+      "properties": {
+        "order_ttl_bars": { "type": "integer", "minimum": 1, "maximum": 96, "default": 24 }
+      },
+      "required": ["order_ttl_bars"]
+    },
+    "exit": {
+      "type": "object",
+      "properties": {
+        "stop_loss_adr_fraction": { "type": "number", "minimum": 0.1, "maximum": 2.0 },
+        "take_profit_adr_fraction": { "type": "number", "minimum": 0.1, "maximum": 3.0 }
+      },
+      "required": ["stop_loss_adr_fraction", "take_profit_adr_fraction"]
+    },
+    "risk": {
+      "type": "object",
+      "properties": {
+        "max_spread_pips": { "type": "number", "minimum": 0.1, "maximum": 10.0 }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "min_trades": { "type": "integer", "minimum": 1, "default": 100 }
+      }
+    }
+  }
+}

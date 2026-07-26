@@ -1,0 +1,15 @@
+symbol: EURUSD
+pip_size: "0.0001"
+spread_pips: "1.5"
+adr:
+  lookback_days: 20
+  smoothing: ema
+liquidity:
+  zone_width_adr_fraction: "0.15"
+observation:
+  rejection_threshold_pips: "15"
+  breakout_threshold_pips: "15"
+  bounce_milestones_pips: [20, 40, 80, 120]
+  breakout_milestones_pips: [15, 30, 60]
+export:
+  formats: [csv, json]

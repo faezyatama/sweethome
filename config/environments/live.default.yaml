@@ -1,0 +1,5 @@
+mode: live
+logging:
+  level: WARNING
+  format: json
+  include_experiment_id: true
